@@ -222,6 +222,12 @@ footer{background:var(--dark)}.ft{display:flex;flex-wrap:wrap;gap:16px 30px;alig
 @media(max-width:760px){.hero{background:var(--cream)}.hero .wrap{grid-template-areas:"a" "c" "b"}.bookbox{padding-top:40px}.facts li{padding:0 12px}
  header .btn{display:inline-flex;min-height:44px;padding:0 16px}header .wrap{gap:10px}.brand{font-size:21px;gap:9px}.brand img{width:36px;height:36px}
  .habits{grid-template-columns:minmax(0,1fr)}.last .wrap{padding-bottom:0}.last .btn{width:100%}.offer li{font-size:16px}}
+.hero{overflow:clip}.hero,.peek{--pw:clamp(200px,20vw,256px)}
+.hero .wrap{align-items:center}.peek{grid-area:b;text-align:center;min-width:0;scroll-margin-top:90px}#peek{background:none;overflow:visible}
+.peek h2{font-size:25px;line-height:1.2;margin:0 0 20px}.js .peek .fan{height:calc(var(--pw)*2.085);margin-top:0;padding:0}.js .peek .page{width:var(--pw);margin-left:calc(var(--pw)/-2);box-shadow:0 14px 30px #59410055}
+.peek .turn{margin-top:18px;gap:12px}#peek .turn p{width:min(250px,54vw);font-size:15px;min-height:3.9em;display:grid;place-content:center}.peek .how{font-size:15px;color:var(--soft);margin:8px auto 0}
+@media(max-width:940px){.hero,.peek{--pw:min(232px,58vw)}.hero{background:var(--cream);padding-block:20px 40px}.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "l" "b" "f" "c"}.ha{display:contents}.hero h1{grid-area:h;font-size:clamp(33px,9.4vw,40px)}.hero .lead{grid-area:l;margin-top:12px;font-size:18px}.facts{grid-area:f;justify-self:center;margin:26px 0 0}.peek{margin-top:22px}.peek h2{font-size:22px;margin-bottom:14px}
+ .hc{display:flex;flex-direction:column}.hc .buy{order:-2;margin-top:24px}.hc .mini{order:-1}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="f7f55c50-5dc8-4664-bfd2-0497c266c457" data-domains="www.babciacooks.com"></script></head>
 <body>
@@ -234,16 +240,8 @@ footer{background:var(--dark)}.ft{display:flex;flex-wrap:wrap;gap:16px 30px;alig
 <main id="top">
 <section class="hero"><div class="wrap">
  <div class="ha"><ul class="facts"><li><b>60</b> recipes</li><li><b>140</b> pages</li><li><b>14</b> freezer recipes</li></ul><h1>Babcia's recipes, <em>finally written down.</em></h1>
-  <p class="lead">Babcia is Polish for grandma. Her book has 60 home recipes from Poland and Eastern Europe, with every amount in cups and spoons.</p></div>
- <a class="bookbox" href="#peek" aria-label="Look inside Babcia's Table"><span class="book"><span class="face"><img src="img/halina.jpg" width="1200" height="1604" alt="Book cover: Babcia Halina, an AI-generated Polish grandma in a red rose headscarf, making pierogi"><span class="stitch"></span><b>Babcia's Table</b><small>60 home recipes from Poland and Eastern Europe</small></span></span></a>
- <div class="hc"><ul class="ticks"><li><b>6 chapters:</b> dumplings, soups, dinners, pancakes, bread and cakes</li><li><b>Exact amounts</b> in cups and spoons, oven temperatures in °F</li><li><b>A photo and a tip</b> for every recipe</li><li><b>PDF cookbook</b> made to read on your phone</li></ul>
-  <div class="buy"><span class="cost">$15.99</span><a class="btn r" href="https://whop.com/c/babcias-table/website" data-umami-event="Buy button" data-umami-event-spot="First screen">Get Babcia's cookbook</a><a class="txt" href="#recipe">Try a recipe free</a></div><ul class="mini"><li>PDF download</li><li>One-time payment</li><li>No subscription</li></ul></div>
-</div></section>
-<div class="run" id="run"><div><ul><li>Pierogi</li><li>Borscht</li><li>Pelmeni</li><li>Gołąbki</li><li>Żurek</li><li>Syrniki</li><li>Goulash</li><li>Blini</li><li>Varenyky</li><li>Lángos</li><li>Medovik</li><li>Pączki</li><li>Bigos</li><li>Szarlotka</li><li aria-hidden="true">Pierogi</li><li aria-hidden="true">Borscht</li><li aria-hidden="true">Pelmeni</li><li aria-hidden="true">Gołąbki</li><li aria-hidden="true">Żurek</li><li aria-hidden="true">Syrniki</li><li aria-hidden="true">Goulash</li><li aria-hidden="true">Blini</li><li aria-hidden="true">Varenyky</li><li aria-hidden="true">Lángos</li><li aria-hidden="true">Medovik</li><li aria-hidden="true">Pączki</li><li aria-hidden="true">Bigos</li><li aria-hidden="true">Szarlotka</li></ul></div><button type="button" aria-pressed="false">Pause</button></div>
-
-<section class="blue" id="peek"><div class="wrap">
- <h2>Flip through the real pages</h2>
- <p class="lead">Swipe, use the arrows or tap a page. Tap the front one to make it bigger.</p>
+  <p class="lead">Babcia Halina's own recipes: authentic home cooking from Poland and Eastern Europe, simple and easy to follow.</p></div>
+ <div class="peek" id="peek"><h2>Flip through the real pages</h2>
  <div class="fan" id="fan" role="group" aria-label="Ten pages from the book">
   <button type="button" class="page" data-n="1"><img src="img/book/p1.jpg" width="780" height="1626" alt="Cover of Babcia's Table with Babcia Halina in her kitchen" draggable="false"></button>
   <button type="button" class="page" data-n="4"><img src="img/book/p4.jpg" width="780" height="1626" alt="Contents page listing the pierogi and soup chapters with page numbers" draggable="false"></button>
@@ -257,7 +255,12 @@ footer{background:var(--dark)}.ft{display:flex;flex-wrap:wrap;gap:16px 30px;alig
   <button type="button" class="page" data-n="139"><img src="img/book/p139.jpg" width="780" height="1626" alt="Menus for Christmas Eve, Easter, Sunday lunch and hot days" draggable="false"></button>
  </div>
  <div class="turn"><button type="button" id="prev" aria-label="Previous page">‹</button><p id="cap" aria-live="polite">Ten sample pages</p><button type="button" id="next" aria-label="Next page">›</button></div>
+ <p class="how">Swipe to turn. Tap the front page to zoom in.</p></div>
+ <div class="hc"><ul class="ticks"><li><b>6 chapters:</b> dumplings, soups, dinners, pancakes, bread and cakes</li><li><b>Exact amounts</b> in cups and spoons, oven temperatures in °F</li><li><b>A photo and a tip</b> for every recipe</li><li><b>PDF cookbook</b> made to read on your phone</li></ul>
+  <div class="buy"><span class="cost">$15.99</span><a class="btn r" href="https://whop.com/c/babcias-table/website" data-umami-event="Buy button" data-umami-event-spot="First screen">Get Babcia's cookbook</a><a class="txt" href="#recipe">Try a recipe free</a></div><ul class="mini"><li>PDF download</li><li>One-time payment</li><li>No subscription</li></ul></div>
 </div></section>
+<div class="run" id="run"><div><ul><li>Pierogi</li><li>Borscht</li><li>Pelmeni</li><li>Gołąbki</li><li>Żurek</li><li>Syrniki</li><li>Goulash</li><li>Blini</li><li>Varenyky</li><li>Lángos</li><li>Medovik</li><li>Pączki</li><li>Bigos</li><li>Szarlotka</li><li aria-hidden="true">Pierogi</li><li aria-hidden="true">Borscht</li><li aria-hidden="true">Pelmeni</li><li aria-hidden="true">Gołąbki</li><li aria-hidden="true">Żurek</li><li aria-hidden="true">Syrniki</li><li aria-hidden="true">Goulash</li><li aria-hidden="true">Blini</li><li aria-hidden="true">Varenyky</li><li aria-hidden="true">Lángos</li><li aria-hidden="true">Medovik</li><li aria-hidden="true">Pączki</li><li aria-hidden="true">Bigos</li><li aria-hidden="true">Szarlotka</li></ul></div><button type="button" aria-pressed="false">Pause</button></div>
+
 <dialog id="zoom" aria-label="Page from the book"><button type="button">Close</button><img alt=""></dialog>
 
 <section id="find"><div class="wrap">
@@ -418,11 +421,6 @@ footer{background:var(--dark)}.ft{display:flex;flex-wrap:wrap;gap:16px 30px;alig
 <script>{
 const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],press=(list,on)=>list.forEach(b=>b.setAttribute('aria-pressed',b===on));
 document.documentElement.classList.add('js');
-// book tilts toward the pointer
-const book=document.querySelector('.bookbox');
-if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){const hero=document.querySelector('.hero');
- hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();book.style.setProperty('--mx',((e.clientX-r.left)/r.width*2-1).toFixed(2));book.style.setProperty('--my',((e.clientY-r.top)/r.height*2-1).toFixed(2))});
- hero.addEventListener('pointerleave',()=>{book.style.setProperty('--mx',0);book.style.setProperty('--my',0)})}
 const run=$('run'),rb=run.querySelector('button');rb.onclick=()=>{const off=run.classList.toggle('off');rb.textContent=off?'Play':'Pause';rb.setAttribute('aria-pressed',off)};
 // page fan
 const fan=$('fan'),pg=all('.page',fan),zoom=$('zoom');let at=3;
