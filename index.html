@@ -453,9 +453,9 @@ document.querySelector('.tools').hidden=false;draw();
 const size=$('size'),sb=all('button',size);size.hidden=false;
 sb.forEach(b=>b.onclick=()=>{press(sb,b);all('[data-a]').forEach(s=>s.textContent=s.dataset.a.split('|')[b.dataset.i])});
 const st=all('.do input');st.forEach(i=>i.onchange=()=>{const n=st.filter(x=>x.checked).length;$('bar').value=n;$('done').textContent=n===7?'Done. Call everyone to the table.':n+' of 7 steps'});
-// buy bar appears after the opening and leaves at the offer
-const vis=new Set(),bb=$('buybar'),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));bb.classList.toggle('on',!vis.size)});
-io.observe(document.querySelector('.hero'));io.observe($('offer'));
+// buy bar appears once the main buy button is off screen and leaves at the offer
+const vis=new Set(),bb=$('buybar'),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));bb.classList.toggle('on',!vis.size)},{rootMargin:'-70px 0px 0px'});
+io.observe(document.querySelector('.hc .btn')||document.querySelector('.hero'));io.observe($('offer'));
 }</script>
 </body>
 </html>
